@@ -1,4 +1,4 @@
-package com.example.delivery;
+package be.kdg.sa.delivery;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
