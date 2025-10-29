@@ -26,6 +26,7 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     annotationProcessor("org.projectlombok:lombok")
     compileOnly("org.projectlombok:lombok")
+    runtimeOnly("org.postgresql:postgresql")
     implementation("org.jmolecules:jmolecules-ddd:1.8.0")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 

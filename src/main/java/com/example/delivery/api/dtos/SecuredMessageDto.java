@@ -1,4 +1,4 @@
-package com.example.delivery.dtos;
+package com.example.delivery.api.dtos;
 
 /**
  * DTO for demo

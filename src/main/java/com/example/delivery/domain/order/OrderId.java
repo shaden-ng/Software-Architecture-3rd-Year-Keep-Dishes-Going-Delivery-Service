@@ -1,4 +1,4 @@
-package com.example.delivery.domain;
+package com.example.delivery.domain.order;
 
 import org.jmolecules.ddd.annotation.ValueObject;
 import org.springframework.util.Assert;
@@ -6,13 +6,8 @@ import org.springframework.util.Assert;
 import java.util.UUID;
 
 @ValueObject
-public record CourierId(UUID id) {
-    public CourierId {
+public record OrderId(UUID id) {
+    public OrderId {
         Assert.notNull(id, "CourierId value must not be null");
     }
-
-    public static CourierId newId() {
-        return new CourierId(UUID.randomUUID());
-    }
 }
-

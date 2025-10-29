@@ -1,6 +1,6 @@
 package com.example.delivery.api;
 
-import com.example.delivery.dtos.SecuredMessageDto;
+import com.example.delivery.api.dtos.SecuredMessageDto;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;

@@ -1,7 +1,6 @@
 package com.example.delivery.domain;
 
-import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
+import com.example.delivery.domain.courier.Courier;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.Entity;
 import org.springframework.util.Assert;
@@ -11,26 +10,19 @@ import java.time.LocalDateTime;
 
 @Entity
 @Getter
-@AllArgsConstructor
 public class Payout {
-    @Id
-    private PayoutId payoutId;
 
-    @ManyToOne
-    @JoinColumn(name = "courier_id")
-    private Courier courier;
-
-    private BigDecimal baseFee;
-    private int durationMinutes;
-    private BigDecimal amount;
-    private LocalDateTime payoutTime;
-
+    private final PayoutId payoutId;
+    private final Courier courier;
+    private final BigDecimal baseFee;
+    private final int durationMinutes;
+    private final BigDecimal amount;
+    private final LocalDateTime payoutTime;
 
     public Payout(PayoutId payoutId, Courier courier, int durationMinutes) {
         Assert.notNull(payoutId, "PayoutId must not be null");
         Assert.notNull(courier, "Courier must not be null");
-        Assert.isTrue(durationMinutes >= 5 && durationMinutes <= 30,
-                "Duration must be between 5 and 30 minutes");
+        Assert.isTrue(durationMinutes >= 5 && durationMinutes <= 30, "Duration must be between 5 and 30 minutes");
 
         this.payoutId = payoutId;
         this.courier = courier;
@@ -47,7 +39,6 @@ public class Payout {
     private BigDecimal calculateAmount() {
         BigDecimal timeRate = BigDecimal.valueOf(0.25);
         BigDecimal durationFee = timeRate.multiply(BigDecimal.valueOf(durationMinutes));
-        return baseFee.add(durationFee).setScale(2, RoundingMode.HALF_UP);
+        return baseFee.add(durationFee).setScale(2, BigDecimal.ROUND_HALF_UP);
     }
 }
-

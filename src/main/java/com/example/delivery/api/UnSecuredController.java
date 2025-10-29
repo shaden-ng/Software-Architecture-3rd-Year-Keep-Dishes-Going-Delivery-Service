@@ -1,6 +1,6 @@
 package com.example.delivery.api;
 
-import com.example.delivery.dtos.UnsecuredMessageDto;
+import com.example.delivery.api.dtos.UnsecuredMessageDto;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
