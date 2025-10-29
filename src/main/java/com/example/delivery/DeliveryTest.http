@@ -20,8 +20,29 @@ Authorization: Bearer {{access_token}}
     client.global.set("courier_self_assigned", response.body);
 %}
 
+### SELF-ASSIGN ORDER
+POST http://localhost:8090/api/couriers/33333333-3333-3333-3333-333333333333/assign/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+
+> {%
+    client.global.set("courier_self_assigned", response.body);
+%}
+
 ### CLEAR ACTIVE ORDER
 POST http://localhost:8090/api/couriers/11111111-1111-1111-1111-111111111111/clear-order
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+> {%
+    client.global.set("courier_cleared", response.body);
+%}
+
+### CLEAR ACTIVE ORDER
+POST http://localhost:8090/api/couriers/33333333-3333-3333-3333-333333333333/clear-order
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
