@@ -1,5 +1,6 @@
 package com.example.delivery.api.courier;
 
+import com.example.delivery.api.dtos.CourierDto;
 import com.example.delivery.application.OrderService;
 import com.example.delivery.domain.courier.Courier;
 import com.example.delivery.domain.courier.CourierId;
@@ -19,32 +20,40 @@ public class OrderController {
         this.orderService = orderService;
     }
 
+    private CourierDto toDto(Courier courier) {
+        return new CourierDto(
+                courier.getId().id(),
+                courier.getName(),
+                courier.getActiveOrder() != null ? courier.getActiveOrder().getId() : null
+        );
+    }
+
     @PostMapping("/{courierId}/assign/{orderId}")
-    public ResponseEntity<Courier> selfAssignOrder(
+    public ResponseEntity<CourierDto> selfAssignOrder(
             @PathVariable UUID courierId,
             @PathVariable UUID orderId) {
         Courier courier = orderService.selfAssignOrder(
                 new CourierId(courierId),
                 new OrderId(orderId)
         );
-        return ResponseEntity.ok(courier);
+        return ResponseEntity.ok(toDto(courier));
     }
 
     @PostMapping("/{courierId}/pickup")
-    public ResponseEntity<Courier> pickUpOrder(@PathVariable UUID courierId) {
+    public ResponseEntity<CourierDto> pickUpOrder(@PathVariable UUID courierId) {
         Courier courier = orderService.pickUpOrder(new CourierId(courierId));
-        return ResponseEntity.ok(courier);
+        return ResponseEntity.ok(toDto(courier));
     }
 
     @PostMapping("/{courierId}/deliver")
-    public ResponseEntity<Courier> completeDelivery(@PathVariable UUID courierId) {
+    public ResponseEntity<CourierDto> completeDelivery(@PathVariable UUID courierId) {
         Courier courier = orderService.completeDelivery(new CourierId(courierId));
-        return ResponseEntity.ok(courier);
+        return ResponseEntity.ok(toDto(courier));
     }
 
     @PostMapping("/{courierId}/cancel")
-    public ResponseEntity<Courier> cancelAssignedOrder(@PathVariable UUID courierId) {
+    public ResponseEntity<CourierDto> cancelAssignedOrder(@PathVariable UUID courierId) {
         Courier courier = orderService.cancelAssignedOrder(new CourierId(courierId));
-        return ResponseEntity.ok(courier);
+        return ResponseEntity.ok(toDto(courier));
     }
 }
