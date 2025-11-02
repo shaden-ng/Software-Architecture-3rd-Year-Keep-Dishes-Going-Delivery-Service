@@ -72,6 +72,5 @@ public class JpaOrderEntity {
 
 
     public void setCourier(JpaCourierEntity courier) { this.courier = courier; }
-    public void markPickedUp() { this.pickedUp = true; }
-    public void markCompleted() { this.completed = true; }
+
 }

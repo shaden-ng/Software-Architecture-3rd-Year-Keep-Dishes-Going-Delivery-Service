@@ -9,7 +9,7 @@ client_id=deliveryservice&client_secret={{MY_CLIENT_SECRET}}&username=owner&pass
 %}
 
 ### SELF-ASSIGN ORDER courier 1
-POST http://localhost:8090/api/couriers/11111111-1111-1111-1111-111111111111/assign/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa
+POST http://localhost:8090/api/orders/11111111-1111-1111-1111-111111111111/assign/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
@@ -19,7 +19,7 @@ Authorization: Bearer {{access_token}}
 %}
 
 ### SELF-ASSIGN ORDER courier 2 (should fail)
-POST http://localhost:8090/api/couriers/33333333-3333-3333-3333-333333333333/assign/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa
+POST http://localhost:8090/api/orders/33333333-3333-3333-3333-333333333333/assign/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
@@ -29,7 +29,7 @@ Authorization: Bearer {{access_token}}
 %}
 
 ### CANCEL ASSIGNED ORDER courier 1
-POST http://localhost:8090/api/couriers/11111111-1111-1111-1111-111111111111/cancel
+POST http://localhost:8090/api/orders/11111111-1111-1111-1111-111111111111/cancel
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
@@ -39,7 +39,7 @@ Authorization: Bearer {{access_token}}
 %}
 
 ### PICK UP ORDER courier 1
-POST http://localhost:8090/api/couriers/11111111-1111-1111-1111-111111111111/pickup
+POST http://localhost:8090/api/orders/11111111-1111-1111-1111-111111111111/pickup
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
@@ -48,11 +48,8 @@ Authorization: Bearer {{access_token}}
     client.global.set("courier_picked_up_1", response.body);
 %}
 
-
-
-
 ### DELIVER ORDER courier 1
-POST http://localhost:8090/api/couriers/11111111-1111-1111-1111-111111111111/deliver
+POST http://localhost:8090/api/orders/11111111-1111-1111-1111-111111111111/deliver
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
@@ -62,7 +59,7 @@ Authorization: Bearer {{access_token}}
 %}
 
 ### DELIVER ORDER courier 2 (should fail because they didn’t pick up)
-POST http://localhost:8090/api/couriers/33333333-3333-3333-3333-333333333333/deliver
+POST http://localhost:8090/api/orders/33333333-3333-3333-3333-333333333333/deliver
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
@@ -72,7 +69,11 @@ Authorization: Bearer {{access_token}}
 %}
 
 ### GET completed deliveries for courier 1
-GET http://localhost:8090/api/couriers/11111111-1111-1111-1111-111111111111/completed-deliveries
+GET http://localhost:8090/api/payouts/11111111-1111-1111-1111-111111111111/completed
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{access_token}}
+
+> {%
+    client.global.set("completed_deliveries_1", response.body);
+%}

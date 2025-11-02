@@ -11,8 +11,5 @@ public record PayoutId(UUID id) {
         Assert.notNull(id, "PayoutId value must not be null");
     }
 
-    public static PayoutId newId() {
-        return new PayoutId(UUID.randomUUID());
-    }
 }
 

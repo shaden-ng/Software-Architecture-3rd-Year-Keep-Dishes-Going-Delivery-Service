@@ -70,6 +70,4 @@ public class JpaCourierEntity {
         return domainCourier;
     }
 
-    // JPA helper
-    public void setActiveOrder(JpaOrderEntity activeOrder) { this.activeOrder = activeOrder; }
 }
