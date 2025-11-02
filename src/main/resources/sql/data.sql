@@ -17,5 +17,5 @@ INSERT INTO couriers(id, name, total_payouts, active_order_id) VALUES
 -- Payouts
 INSERT INTO payouts(id, courier_id, base_fee, duration_minutes, amount, payout_time) VALUES
                                                                                          ('dddddddd-dddd-dddd-dddd-dddddddddddd', '11111111-1111-1111-1111-111111111111', 5.00, 30, 10.00, '2025-10-29 12:00:00'),
-                                                                                         ('eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', '22222222-2222-2222-2222-222222222222', 6.00, 45, 15.00, '2025-10-29 13:00:00'),
+                                                                                         ('eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', '22222222-2222-2222-2222-222222222222', 6.00, 30, 15.00, '2025-10-29 13:00:00'),
                                                                                          ('ffffffff-ffff-ffff-ffff-ffffffffffff', '33333333-3333-3333-3333-333333333333', 4.50, 20, 8.00, '2025-10-29 14:00:00');

@@ -22,8 +22,6 @@ public class Payout {
     public Payout(PayoutId payoutId, Courier courier, int durationMinutes) {
         Assert.notNull(payoutId, "PayoutId must not be null");
         Assert.notNull(courier, "Courier must not be null");
-        Assert.isTrue(durationMinutes >= 5 && durationMinutes <= 30, "Duration must be between 5 and 30 minutes");
-
         this.payoutId = payoutId;
         this.courier = courier;
         this.baseFee = BigDecimal.valueOf(3.00);

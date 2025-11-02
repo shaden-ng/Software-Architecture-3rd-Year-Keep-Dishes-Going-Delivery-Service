@@ -1,5 +1,6 @@
 package com.example.delivery.api.courier;
 
+import com.example.delivery.api.dtos.*;
 import com.example.delivery.application.CourierService;
 import com.example.delivery.domain.courier.Courier;
 import com.example.delivery.domain.courier.CourierId;
@@ -7,7 +8,7 @@ import com.example.delivery.domain.order.OrderId;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.UUID;
+import java.util.*;
 
 @RestController
 @RequestMapping("/api/couriers")
@@ -17,6 +18,11 @@ public class CourierController {
 
     public CourierController(CourierService courierService) {
         this.courierService = courierService;
+    }
+
+    @GetMapping("/{courierId}/completed-deliveries")
+    public List<PayoutDto> getCompletedDeliveries(@PathVariable String courierId) {
+        return courierService.getCompletedDeliveries(new CourierId(UUID.fromString(courierId)));
     }
 
     @PostMapping("/{courierId}/assign/{orderId}")
