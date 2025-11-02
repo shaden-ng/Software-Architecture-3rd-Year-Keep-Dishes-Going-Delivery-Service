@@ -20,7 +20,6 @@ public class JpaCourierEntity {
     private UUID id;
 
     private String name;
-
     private BigDecimal totalPayouts = BigDecimal.ZERO;
 
     @OneToMany(mappedBy = "courier", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -42,7 +41,6 @@ public class JpaCourierEntity {
         entity.totalPayouts = courier.getTotalPayouts();
 
         if (courier.getPayoutHistory() != null) {
-            entity.payoutHistory = new ArrayList<>();
             for (var payout : courier.getPayoutHistory()) {
                 entity.payoutHistory.add(JpaPayoutEntity.fromDomain(payout, entity));
             }
@@ -57,8 +55,13 @@ public class JpaCourierEntity {
 
     public Courier toDomain() {
         List<Payout> domainPayouts = new ArrayList<>();
-        Courier domainCourier = new Courier(new CourierId(id), name, totalPayouts, domainPayouts,
-                activeOrder != null ? activeOrder.toDomain() : null);
+        Courier domainCourier = new Courier(
+                new CourierId(id),
+                name,
+                totalPayouts,
+                domainPayouts,
+                activeOrder != null ? activeOrder.toDomain() : null
+        );
 
         for (JpaPayoutEntity payoutEntity : payoutHistory) {
             domainPayouts.add(payoutEntity.toDomain(domainCourier));
@@ -67,4 +70,6 @@ public class JpaCourierEntity {
         return domainCourier;
     }
 
+    // JPA helper
+    public void setActiveOrder(JpaOrderEntity activeOrder) { this.activeOrder = activeOrder; }
 }

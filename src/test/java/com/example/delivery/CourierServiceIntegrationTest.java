@@ -2,8 +2,6 @@ package com.example.delivery;
 
 import com.example.delivery.application.CourierService;
 import com.example.delivery.api.dtos.PayoutDto;
-import com.example.delivery.domain.Payout;
-import com.example.delivery.domain.PayoutId;
 import com.example.delivery.domain.courier.Courier;
 import com.example.delivery.domain.courier.CourierId;
 import com.example.delivery.domain.courier.CourierRepository;
@@ -17,8 +15,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.time.Duration;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -51,11 +47,14 @@ class CourierServiceIntegrationTest {
         orderRepository.save(order1);
         orderRepository.save(order2);
 
+        // Workflow: assign -> pick up -> complete delivery
         courierService.selfAssignOrder(courierId, order1.getId());
-        courierService.clearActiveOrder(courierId);
+        courierService.pickUpOrder(courierId);
+        courierService.completeDelivery(courierId);
 
         courierService.selfAssignOrder(courierId, order2.getId());
-        courierService.clearActiveOrder(courierId);
+        courierService.pickUpOrder(courierId);
+        courierService.completeDelivery(courierId);
     }
 
     @Test
@@ -76,4 +75,3 @@ class CourierServiceIntegrationTest {
         assertThat(payouts.get(1).courierId()).isEqualTo(courierId);
     }
 }
-

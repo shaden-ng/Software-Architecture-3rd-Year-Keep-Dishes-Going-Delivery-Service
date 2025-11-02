@@ -1,6 +1,6 @@
 package com.example.delivery.api.courier;
 
-import com.example.delivery.api.dtos.*;
+import com.example.delivery.api.dtos.PayoutDto;
 import com.example.delivery.application.CourierService;
 import com.example.delivery.domain.courier.Courier;
 import com.example.delivery.domain.courier.CourierId;
@@ -37,11 +37,15 @@ public class CourierController {
         return ResponseEntity.ok(courier);
     }
 
+    @PostMapping("/{courierId}/pickup")
+    public ResponseEntity<Courier> pickUpOrder(@PathVariable("courierId") UUID courierId) {
+        Courier courier = courierService.pickUpOrder(new CourierId(courierId));
+        return ResponseEntity.ok(courier);
+    }
 
-    @PostMapping("/{courierId}/clear-order")
-    public ResponseEntity<Courier> clearActiveOrder(@PathVariable("courierId") UUID courierId) {
-        Courier courier = courierService.clearActiveOrder(new CourierId(courierId));
+    @PostMapping("/{courierId}/deliver")
+    public ResponseEntity<Courier> completeDelivery(@PathVariable("courierId") UUID courierId) {
+        Courier courier = courierService.completeDelivery(new CourierId(courierId));
         return ResponseEntity.ok(courier);
     }
 }
-

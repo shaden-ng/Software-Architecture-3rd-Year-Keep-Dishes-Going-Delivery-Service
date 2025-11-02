@@ -5,8 +5,6 @@ import com.example.delivery.domain.PayoutId;
 import com.example.delivery.domain.courier.Courier;
 import com.example.delivery.infrastructure.courier.jpa.JpaCourierEntity;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -28,6 +26,8 @@ public class JpaPayoutEntity {
     private BigDecimal amount;
     private LocalDateTime payoutTime;
 
+    protected JpaPayoutEntity() {}
+
     public JpaPayoutEntity(UUID id, JpaCourierEntity courier, BigDecimal baseFee,
                            int durationMinutes, BigDecimal amount, LocalDateTime payoutTime) {
         this.id = id;
@@ -38,13 +38,10 @@ public class JpaPayoutEntity {
         this.payoutTime = payoutTime;
     }
 
-    protected JpaPayoutEntity() {
-    }
-
-    public static JpaPayoutEntity fromDomain(Payout payout, JpaCourierEntity courierEntity) {
+    public static JpaPayoutEntity fromDomain(Payout payout, JpaCourierEntity courier) {
         return new JpaPayoutEntity(
                 payout.getPayoutId().id(),
-                courierEntity,
+                courier,
                 payout.getBaseFee(),
                 payout.getDurationMinutes(),
                 payout.getAmount(),

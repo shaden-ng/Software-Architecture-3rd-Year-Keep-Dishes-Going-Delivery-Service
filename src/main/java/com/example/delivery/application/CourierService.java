@@ -13,7 +13,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.*;
 import java.util.*;
-import java.util.stream.*;
 
 @Service
 @Transactional
@@ -27,7 +26,7 @@ public class CourierService {
         this.orderRepository = orderRepository;
     }
 
-
+    // Assign order to courier
     public Courier selfAssignOrder(CourierId courierId, OrderId orderId) {
         Courier courier = courierRepository.findById(courierId)
                 .orElseThrow(() -> new IllegalArgumentException("Courier not found: " + courierId));
@@ -44,9 +43,53 @@ public class CourierService {
         }
 
         courier.assignOrder(order);
+        order.markAssigned();
         return courierRepository.save(courier);
     }
 
+    public Courier pickUpOrder(CourierId courierId) {
+        Courier courier = courierRepository.findById(courierId)
+                .orElseThrow(() -> new IllegalArgumentException("Courier not found: " + courierId));
+
+        Order activeOrder = courier.getActiveOrder();
+        if (activeOrder == null) {
+            throw new IllegalStateException("No active order to pick up");
+        }
+
+        if (activeOrder.isPickedUp()) {
+            throw new IllegalStateException("Order already picked up");
+        }
+
+        activeOrder.markPickedUp();
+        orderRepository.save(activeOrder);
+        return courierRepository.save(courier);
+
+    }
+
+    // Complete delivery
+    public Courier completeDelivery(CourierId courierId) {
+        Courier courier = courierRepository.findById(courierId)
+                .orElseThrow(() -> new IllegalArgumentException("Courier not found: " + courierId));
+
+        Order activeOrder = courier.getActiveOrder();
+        if (activeOrder == null) {
+            throw new IllegalStateException("No active order to complete");
+        }
+
+        if (!activeOrder.isPickedUp()) {
+            throw new IllegalStateException("Cannot complete delivery before picking up the order");
+        }
+
+        activeOrder.markCompleted();
+
+        long duration = activeOrder.getDurationMinutes();
+        Payout payout = new Payout(new PayoutId(UUID.randomUUID()), courier, (int) duration);
+        courier.addPayout(payout);
+
+        orderRepository.save(activeOrder);
+        courier.completeOrder();
+        return courierRepository.save(courier);
+    }
 
     public List<PayoutDto> getCompletedDeliveries(CourierId courierId) {
         Courier courier = courierRepository.findById(courierId)
@@ -67,24 +110,4 @@ public class CourierService {
         }
         return result;
     }
-
-    public Courier clearActiveOrder(CourierId courierId) {
-        Courier courier = courierRepository.findById(courierId)
-                .orElseThrow(() -> new IllegalArgumentException("Courier not found: " + courierId));
-
-        Order completedOrder = courier.getActiveOrder();
-        if (completedOrder != null) {
-            completedOrder.markCompleted();
-
-            long duration = completedOrder.getDurationMinutes();
-
-            Payout payout = new Payout(new PayoutId(UUID.randomUUID()), courier, (int) duration);
-            courier.addPayout(payout);
-
-            courier.completeOrder();
-        }
-
-        return courierRepository.save(courier);
-    }
-
 }

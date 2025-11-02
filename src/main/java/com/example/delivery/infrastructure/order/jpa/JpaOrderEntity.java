@@ -4,15 +4,11 @@ import com.example.delivery.domain.order.Order;
 import com.example.delivery.domain.order.OrderId;
 import com.example.delivery.infrastructure.courier.jpa.JpaCourierEntity;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
 
 import java.util.UUID;
 
 @Entity
 @Table(name = "orders")
-@Getter
-@NoArgsConstructor
 public class JpaOrderEntity {
 
     @Id
@@ -22,19 +18,25 @@ public class JpaOrderEntity {
     private String description;
     private double totalPrice;
     private boolean active;
+    private boolean pickedUp;
+    private boolean completed;
 
     @ManyToOne
     @JoinColumn(name = "courier_id")
     private JpaCourierEntity courier;
 
-    public JpaOrderEntity(UUID id, String name, double totalPrice, String description, boolean active) {
+    protected JpaOrderEntity() {}
+
+    public JpaOrderEntity(UUID id, String name, double totalPrice, String description,
+                          boolean active, boolean pickedUp, boolean completed) {
         this.id = id;
         this.name = name;
         this.totalPrice = totalPrice;
         this.description = description;
         this.active = active;
+        this.pickedUp = pickedUp;
+        this.completed = completed;
     }
-
 
     public static JpaOrderEntity fromDomain(Order order) {
         return new JpaOrderEntity(
@@ -42,18 +44,34 @@ public class JpaOrderEntity {
                 order.getName(),
                 order.getTotalPrice(),
                 order.getDescription(),
-                order.isActive()
+                order.isActive(),
+                order.isPickedUp(),
+                order.isCompleted()
         );
     }
 
     public Order toDomain() {
-        return new Order(
+        Order domainOrder = new Order(
                 new OrderId(id),
                 name,
                 description,
                 totalPrice,
                 active
         );
+
+        if (pickedUp && active) {
+            domainOrder.markPickedUp();
+        }
+        if (completed) {
+            domainOrder.markCompleted();
+        }
+
+        return domainOrder;
     }
 
+
+
+    public void setCourier(JpaCourierEntity courier) { this.courier = courier; }
+    public void markPickedUp() { this.pickedUp = true; }
+    public void markCompleted() { this.completed = true; }
 }

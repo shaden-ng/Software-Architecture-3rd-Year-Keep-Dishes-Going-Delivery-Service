@@ -18,6 +18,18 @@ public class Order {
 
     private LocalDateTime assignedTime;
     private LocalDateTime completedTime;
+    private boolean pickedUp;
+    public boolean isCompleted() {
+        return completedTime != null;
+    }
+    public void markPickedUp() {
+        if (!active) throw new IllegalStateException("Order not active");
+        this.pickedUp = true;
+    }
+
+    public boolean isPickedUp() {
+        return pickedUp;
+    }
 
     public Order(OrderId id, String name, String description, double totalPrice) {
         this.id = id;
