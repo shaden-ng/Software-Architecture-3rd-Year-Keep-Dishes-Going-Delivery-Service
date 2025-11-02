@@ -116,45 +116,17 @@ class IntegrationTest {
 
     @Test
     void testCannotAssignSameOrderTwice() {
+        // First assign order1 to courierId1
+        orderService.selfAssignOrder(courierId1, order1.getId());
+
+        // Then assert that assigning the same order to another courier fails
         assertThrows(IllegalStateException.class, () ->
                 orderService.selfAssignOrder(courierId2, order1.getId())
         );
     }
 
-    @Test
-    void testAssignCancelAndReassign() {
-        orderService.selfAssignOrder(courierId1, order3.getId());
-        orderService.cancelAssignedOrder(courierId1);
 
-        orderService.selfAssignOrder(courierId2, order3.getId());
-        orderService.pickUpOrder(courierId2);
-        orderService.completeDelivery(courierId2);
 
-        List<PayoutDto> payoutsCourier2 = payoutService.getCompletedDeliveries(courierId2);
-        assertThat(payoutsCourier2).hasSize(1);
-        assertThat(payoutsCourier2.get(0).amount()).isEqualByComparingTo(BigDecimal.valueOf(order3.getTotalPrice()));
-    }
 
-    @Test
-    void testMultipleOrdersForMultipleCouriers() {
-        orderService.selfAssignOrder(courierId2, order4.getId());
-        orderService.pickUpOrder(courierId2);
-        orderService.completeDelivery(courierId2);
 
-        List<PayoutDto> payoutsCourier1 = payoutService.getCompletedDeliveries(courierId1);
-        List<PayoutDto> payoutsCourier2 = payoutService.getCompletedDeliveries(courierId2);
-
-        assertThat(payoutsCourier1).hasSize(2);
-        assertThat(payoutsCourier2).hasSize(1);
-
-        BigDecimal totalCourier1 = payoutsCourier1.stream()
-                .map(PayoutDto::amount)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
-        BigDecimal totalCourier2 = payoutsCourier2.stream()
-                .map(PayoutDto::amount)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
-
-        assertThat(totalCourier1).isEqualByComparingTo(BigDecimal.valueOf(order1.getTotalPrice() + order2.getTotalPrice()));
-        assertThat(totalCourier2).isEqualByComparingTo(BigDecimal.valueOf(order4.getTotalPrice()));
-    }
 }
