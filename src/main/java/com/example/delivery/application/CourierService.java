@@ -91,6 +91,27 @@ public class CourierService {
         return courierRepository.save(courier);
     }
 
+    // Cancel an assigned order
+    public Courier cancelAssignedOrder(CourierId courierId) {
+        Courier courier = courierRepository.findById(courierId)
+                .orElseThrow(() -> new IllegalArgumentException("Courier not found: " + courierId));
+
+        Order activeOrder = courier.getActiveOrder();
+        if (activeOrder == null) {
+            throw new IllegalStateException("No active order to cancel");
+        }
+
+        if (activeOrder.isPickedUp()) {
+            throw new IllegalStateException("Cannot cancel an order that has already been picked up");
+        }
+
+        courier.completeOrder();
+        activeOrder.markCancelled();
+        orderRepository.save(activeOrder);
+        return courierRepository.save(courier);
+    }
+
+
     public List<PayoutDto> getCompletedDeliveries(CourierId courierId) {
         Courier courier = courierRepository.findById(courierId)
                 .orElseThrow(() -> new IllegalArgumentException("Courier not found: " + courierId));

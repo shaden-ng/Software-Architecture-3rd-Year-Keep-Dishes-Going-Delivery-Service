@@ -28,6 +28,16 @@ Authorization: Bearer {{access_token}}
     client.global.set("courier_self_assigned_2", response.body);
 %}
 
+### CANCEL ASSIGNED ORDER courier 1
+POST http://localhost:8090/api/couriers/11111111-1111-1111-1111-111111111111/cancel
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+> {%
+    client.global.set("courier_cancelled_1", response.body);
+%}
+
 ### PICK UP ORDER courier 1
 POST http://localhost:8090/api/couriers/11111111-1111-1111-1111-111111111111/pickup
 Content-Type: application/json
@@ -37,6 +47,9 @@ Authorization: Bearer {{access_token}}
 > {%
     client.global.set("courier_picked_up_1", response.body);
 %}
+
+
+
 
 ### DELIVER ORDER courier 1
 POST http://localhost:8090/api/couriers/11111111-1111-1111-1111-111111111111/deliver

@@ -56,6 +56,11 @@ public class Order {
         this.active = false;
     }
 
+    public void markCancelled() {
+        this.active = false;
+        this.assignedTime = null;
+    }
+
     public long getDurationMinutes() {
         if (assignedTime == null || completedTime == null) return 0;
         return Duration.between(assignedTime, completedTime).toMinutes();

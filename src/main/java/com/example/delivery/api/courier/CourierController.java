@@ -8,7 +8,8 @@ import com.example.delivery.domain.order.OrderId;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.*;
+import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/couriers")
@@ -46,6 +47,12 @@ public class CourierController {
     @PostMapping("/{courierId}/deliver")
     public ResponseEntity<Courier> completeDelivery(@PathVariable("courierId") UUID courierId) {
         Courier courier = courierService.completeDelivery(new CourierId(courierId));
+        return ResponseEntity.ok(courier);
+    }
+
+    @PostMapping("/{courierId}/cancel")
+    public ResponseEntity<Courier> cancelAssignedOrder(@PathVariable("courierId") UUID courierId) {
+        Courier courier = courierService.cancelAssignedOrder(new CourierId(courierId));
         return ResponseEntity.ok(courier);
     }
 }
