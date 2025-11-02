@@ -81,10 +81,11 @@ public class OrderService {
         if (activeOrder == null) throw new IllegalStateException("No active order to cancel");
         if (activeOrder.isPickedUp()) throw new IllegalStateException("Cannot cancel order after pickup");
 
-        courier.completeOrder();
         activeOrder.markCancelled();
         orderRepository.save(activeOrder);
+        courier.completeOrder();
         return courierRepository.save(courier);
     }
+
 }
 

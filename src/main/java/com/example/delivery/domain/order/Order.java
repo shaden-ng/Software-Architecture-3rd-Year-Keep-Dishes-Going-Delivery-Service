@@ -57,9 +57,12 @@ public class Order {
     }
 
     public void markCancelled() {
-        this.active = false;
+        this.pickedUp = false;
+        this.completedTime = null;
         this.assignedTime = null;
+        this.active = true;
     }
+
 
     public long getDurationMinutes() {
         if (assignedTime == null || completedTime == null) return 0;
