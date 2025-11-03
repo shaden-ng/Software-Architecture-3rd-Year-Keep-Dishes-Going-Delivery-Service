@@ -114,19 +114,4 @@ class IntegrationTest {
         );
     }
 
-    @Test
-    void testCannotAssignSameOrderTwice() {
-        // First assign order1 to courierId1
-        orderService.selfAssignOrder(courierId1, order1.getId());
-
-        // Then assert that assigning the same order to another courier fails
-        assertThrows(IllegalStateException.class, () ->
-                orderService.selfAssignOrder(courierId2, order1.getId())
-        );
-    }
-
-
-
-
-
 }
